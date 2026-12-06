@@ -73,6 +73,11 @@ function verifyGate(text: string): string[] {
   if (/[!?]/.test(text)) {
     failures.push("no exclamation or question marks: a resignation states, it does not shout");
   }
+  // A letter closes; it does not trail off. The final character must be a
+  // full stop, not a comma, dash or ellipsis reaching for one more joke.
+  if (!/\.$/.test(text)) {
+    failures.push("entry must close with a full stop, like a letter");
+  }
   if (/[\r\n]/.test(text)) {
     failures.push("entry must be exactly one line");
   }
